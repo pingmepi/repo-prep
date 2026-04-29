@@ -10,7 +10,7 @@ Invoke the `customize-faqs` skill to build an interview prep document for the cu
 If `$ARGUMENTS` is empty, ask once: "What role are you interviewing for? (e.g., 'Backend Engineer', 'AI Product Manager', 'DevOps / SRE')" then proceed.
 
 Follow the skill's full workflow:
-1. Load the pre-built canonical question bank for the role from `~/.claude/skills/interview-question-bank/data/<role-slug>.md`. If missing, say which role was requested and tell the user to run `/repo-prep:interview-question-bank <role>` to build it.
+1. Load the pre-built canonical question bank for the role from `~/.claude/skills/rolewise-question-bank/data/<role-slug>.md`. If missing, say which role was requested and tell the user to run `/repo-prep:rolewise-question-bank <role>` to build it.
 2. Run cache-aware alignment check (reuse `.alignment-cache.json` if fresh; otherwise run `codebase-docs-alignment`).
 3. Survey repo structure to build the evidence lookup context.
 4. Section A: For each canonical question, find repo evidence (code, config, docs) and write a repo-grounded answer. If no evidence, mark "prep from first principles."

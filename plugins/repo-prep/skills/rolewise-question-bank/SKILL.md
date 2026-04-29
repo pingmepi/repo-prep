@@ -1,5 +1,5 @@
 ---
-name: interview-question-bank
+name: rolewise-question-bank
 description: Rebuild the canonical interview question bank for a given role by searching the web. The plugin ships with pre-built banks for all 13 roles — invoke this only to refresh them. Use when the user wants to update interview questions for a specific role or rebuild the bank from fresh web sources.
 ---
 

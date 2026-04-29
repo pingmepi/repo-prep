@@ -28,10 +28,10 @@ Confirm:
 
 ### Step 2 — Load canonical question bank
 
-Load the question bank for the mapped role from `~/.claude/skills/interview-question-bank/data/<role-slug>.md` (or the bundled path inside the plugin).
+Load the question bank for the mapped role from `~/.claude/skills/rolewise-question-bank/data/<role-slug>.md` (or the bundled path inside the plugin).
 
 If the bank file is missing for this role:
-- Warn: "No pre-built question bank found for role '<role>'. Run `/repo-prep:interview-question-bank <role>` to build it first."
+- Warn: "No pre-built question bank found for role '<role>'. Run `/repo-prep:rolewise-question-bank <role>` to build it first."
 - Stop. Do NOT auto-fetch from the web.
 
 Use `references/evidence_mapping_guide.md` to understand which repo signals are relevant for each question category.
@@ -115,4 +115,4 @@ Include at the top:
 
 - `references/evidence_mapping_guide.md` — question topic → repo signal lookup table
 - `assets/customized-faq-template.md` — output format scaffold
-- `~/.claude/skills/interview-question-bank/data/` — pre-built canonical question banks (read-only from this skill)
+- `~/.claude/skills/rolewise-question-bank/data/` — pre-built canonical question banks (read-only from this skill)

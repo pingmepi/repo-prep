@@ -3,7 +3,7 @@ description: Refresh the canonical interview question bank for a role by searchi
 argument-hint: <role to refresh>
 ---
 
-Invoke the `interview-question-bank` skill to rebuild the canonical question bank for the specified role.
+Invoke the `rolewise-question-bank` skill to rebuild the canonical question bank for the specified role.
 
 **Target role:** $ARGUMENTS
 
@@ -17,6 +17,6 @@ Follow the skill's full workflow:
    - Pass C (applied/scenario): system design and decision-making scenarios
    - Pass D (failure modes): common mistakes, anti-patterns, pitfalls
 3. WebFetch 2–3 top results per pass; synthesize into ~50 questions organized by bucket.
-4. Write/overwrite `~/.claude/skills/interview-question-bank/data/<role-slug>.md`.
+4. Write/overwrite `~/.claude/skills/rolewise-question-bank/data/<role-slug>.md`.
 
 Report the output path and the question counts per bucket when done.
