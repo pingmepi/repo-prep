@@ -1,9 +1,10 @@
 {
-  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "repo-prep",
-  "description": "Role-tailored interview-prep FAQs and docs/code drift audits for any repository.",
   "owner": {
     "name": "Karan M"
+  },
+  "metadata": {
+    "description": "Role-tailored interview-prep FAQs and docs/code drift audits for any repository."
   },
   "plugins": [
     {
