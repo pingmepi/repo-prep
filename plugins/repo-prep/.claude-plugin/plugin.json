@@ -1,7 +1,7 @@
 {
   "name": "repo-prep",
-  "version": "0.1.0",
-  "description": "Generate role-tailored interview-prep FAQs from any checked-out repo, plus a cache-aware audit for drift between docs and code. Includes 13 role lenses (Backend, Frontend, ML, AI Engineer, DevRel, Security, EM, PM, …) and 7 drift categories (stale instructions, removed APIs, version drift, dead links, etc.).",
+  "version": "0.2.0",
+  "description": "Interview prep and docs audit for any checked-out repo. Canonical question bank (~50 industry-standard questions for 13 roles, mid-level 3-8 yrs WEx) customized to your repo's codebase. Plus cache-aware drift audit across 7 categories.",
   "author": {
     "name": "Karan M"
   },
@@ -15,6 +15,8 @@
     "audit",
     "drift",
     "role",
-    "skills"
+    "skills",
+    "question-bank",
+    "mid-level"
   ]
 }

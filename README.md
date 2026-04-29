@@ -1,13 +1,16 @@
 # repo-prep
 
-A Claude Code plugin for **interviewing about codebases** and **auditing doc/code drift**.
+A Claude Code plugin for **interview prep** and **docs/code drift auditing**.
 
-Two skills, two slash commands, one install:
+Three commands, one install:
 
-- **`/repo-prep:interview-prep <role>`** — generate a role-tailored interview-prep FAQ from the current repo. 13 role lenses (Backend, Frontend, ML, AI Engineer, DevRel, Security, EM, PM, Data, LLM Researcher, AI Product Builder, Full-Stack, General SWE). Five FAQ categories per role (walk-me-through / common technical / deep dive / tradeoffs / curveballs) plus a cheat sheet.
-- **`/repo-prep:docs-audit`** — audit the current repo for drift between its docs and its code. Seven categories: stale instructions, removed APIs, undocumented features, env/config drift, stale comments, broken test claims, version drift. Plus dead-link scanning. Cache-aware: re-runs only when source/doc files change.
+- **`/repo-prep:customize-faqs <role>`** — combine a pre-built canonical question bank (~50 industry-standard questions for the role) with evidence from the current repo. For each question, find the code that answers it. Add repo-specific deep-dives that only this codebase can answer. Output: `interview-prep/<role-slug>.md`.
 
-The audit runs as a sub-step before FAQ generation, so the FAQ doesn't quote claims that aren't true anymore. HIGH-severity drift becomes "the README says X but the code does Y" curveball questions.
+- **`/repo-prep:docs-audit`** — audit the current repo for drift between its docs and its code. Seven categories: stale instructions, removed APIs, undocumented features, env/config drift, stale comments, broken test claims, version drift. Plus dead-link scanning. Cache-aware.
+
+- **`/repo-prep:interview-question-bank <role>`** — refresh the canonical question bank for a role by browsing the web (Pass A: base concepts, Pass B: new developments, Pass C: scenario, Pass D: failure modes). The plugin ships with pre-built banks for all 13 roles — run this only when you want to update them.
+
+The question bank covers **13 roles at mid-level (3–8 years WEx):** Backend, Frontend, Full Stack, ML/AI Engineer, AI Engineer (LLM), AI Product Builder, LLM Researcher, DevOps/SRE, Data Engineer, Engineering Manager, Product Manager, Developer Advocate, Security Engineer.
 
 ## Install
 
@@ -22,30 +25,48 @@ Then `/help` will show the namespaced commands.
 ## Usage
 
 ```
-/repo-prep:interview-prep "Senior Backend Engineer at fintech"
+/repo-prep:customize-faqs "Senior Backend Engineer"
+/repo-prep:customize-faqs "AI Product Manager"
+
 /repo-prep:docs-audit              # uses cache if fresh
 /repo-prep:docs-audit --fresh      # forces a re-scan
+
+/repo-prep:interview-question-bank "Security Engineer"  # refresh bank for one role
 ```
 
-The interview-prep command writes `interview-prep/<role-slug>.md` in the current repo. The audit command writes `docs-alignment-report.md` and `.alignment-cache.json` in the repo root.
+`customize-faqs` writes `interview-prep/<role-slug>.md` in the current repo.  
+`docs-audit` writes `docs-alignment-report.md` and `.alignment-cache.json`.
 
 ## What's inside
 
 ```
 plugins/repo-prep/
 ├── skills/
-│   ├── repo-interview-prep/      # FAQ generator with 13 role lenses
+│   ├── customize-faqs/           # canonical bank + repo evidence mapper
+│   │   ├── SKILL.md
+│   │   ├── references/evidence_mapping_guide.md
+│   │   └── assets/customized-faq-template.md
+│   ├── interview-question-bank/  # web-sourced question bank builder
+│   │   ├── SKILL.md
+│   │   ├── references/{categorization_guide.md, source_strategy.md}
+│   │   ├── assets/question-bank-template.md
+│   │   └── data/                 # pre-built banks for all 13 roles
 │   └── codebase-docs-alignment/  # drift detection (7 categories + dead-link)
 └── commands/
-    ├── interview-prep.md
+    ├── customize-faqs.md
+    ├── interview-question-bank.md
     └── docs-audit.md
 ```
 
-The skills are designed to be composable: `repo-interview-prep` calls `codebase-docs-alignment` internally, but each can be invoked on its own.
+## How it works
+
+`customize-faqs` loads the pre-built question bank for your role, then mines the current repo's code for evidence that answers each canonical question. For a Backend Engineer role, it finds your connection pool config, retry strategy, cache layer, and migration setup — then writes answers that cite those specific files. Questions with no repo evidence are flagged as "prep from first principles." Then it adds 8–12 repo-specific questions that only this codebase can answer.
+
+The `docs-audit` step runs automatically inside `customize-faqs` (cache-aware) so interview answers aren't grounded in stale documentation.
 
 ## Privacy
 
-The plugin only reads files in the repo you point it at. It writes outputs into the repo (`interview-prep/`, `docs-alignment-report.md`, `.alignment-cache.json`) — review the diffs before committing. Nothing is sent anywhere outside your normal Claude Code session.
+The plugin reads files in the repo you point it at and reads the bundled question bank data files. `interview-question-bank` uses web search to refresh the bank when invoked. Nothing is sent anywhere outside your Claude Code session.
 
 ## License
 
@@ -53,4 +74,4 @@ MIT — see [LICENSE](LICENSE).
 
 ## Receipts
 
-`receipts/` contains `docs-audit` runs against well-known OSS repos, with the alignment cache JSON checked in. Useful as worked examples of what the tool finds in the wild.
+`receipts/` contains `docs-audit` runs against well-known OSS repos. Useful as worked examples of what the drift detection finds in the wild.
