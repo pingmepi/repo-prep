@@ -1,0 +1,20 @@
+{
+  "name": "repo-prep",
+  "version": "0.1.0",
+  "description": "Generate role-tailored interview-prep FAQs from any checked-out repo, plus a cache-aware audit for drift between docs and code. Includes 13 role lenses (Backend, Frontend, ML, AI Engineer, DevRel, Security, EM, PM, …) and 7 drift categories (stale instructions, removed APIs, version drift, dead links, etc.).",
+  "author": {
+    "name": "Karan M"
+  },
+  "repository": "https://github.com/pingmepi/repo-prep",
+  "license": "MIT",
+  "keywords": [
+    "interview",
+    "prep",
+    "faq",
+    "docs",
+    "audit",
+    "drift",
+    "role",
+    "skills"
+  ]
+}

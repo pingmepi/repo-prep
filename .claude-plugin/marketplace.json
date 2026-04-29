@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "repo-prep",
+  "description": "Role-tailored interview-prep FAQs and docs/code drift audits for any repository.",
+  "owner": {
+    "name": "Karan M"
+  },
+  "plugins": [
+    {
+      "name": "repo-prep",
+      "description": "Generate role-tailored interview-prep FAQs from any checked-out repo, plus a cache-aware audit for drift between docs and code.",
+      "source": "./plugins/repo-prep",
+      "category": "productivity",
+      "homepage": "https://github.com/pingmepi/repo-prep"
+    }
+  ]
+}
