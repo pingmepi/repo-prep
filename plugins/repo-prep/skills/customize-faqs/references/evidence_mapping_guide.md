@@ -124,10 +124,28 @@ How to map a question's topic to the repo signals that answer it. Use this in St
 
 ---
 
-## Fallback: no direct repo signal
+## When the repo doesn't use the concept
 
-If no repo evidence exists for a question topic, note it explicitly:
+The Section A format requires three parts: **Concept → In this repo → Transferable skill (if not used)**. The concept block is always written generically, before any repo lookup. The "In this repo" block is one of three honest answers:
 
-> **Repo evidence:** None found — prep this from first principles.
+- **Used** — the concept is implemented. Cite path and line.
+- **Partially used** — present but limited. Cite the partial implementation and name the gap.
+- **Not used** — concept does not appear in code, config, or docs. Say so plainly.
 
-Do NOT fabricate evidence. A well-framed "no evidence" is more useful than a vague reference to unrelated code.
+When the answer is **Not used**, ask whether a *related* pattern in the repo demonstrates the underlying judgement an interviewer is probing for. This is the "transferable skill" bridge. Examples of valid bridges:
+
+| Question topic | Repo doesn't have | But repo does have | Bridge |
+|----------------|-------------------|---------------------|--------|
+| Distributed locking | Locks / Redlock / Zookeeper | Idempotency keys on writes | Both solve "don't process this twice." Cite the idempotency-key code. |
+| RAG eval | A retrieval-augmented LLM pipeline | Deterministic LLM-grader scripts in `evals/` | Both demonstrate eval-design discipline. Cite the eval scripts. |
+| Blue/green deploy | Multi-environment cutover | Staged approval gate in CI | Both show deploy-risk awareness. Cite the workflow file. |
+| Circuit breakers | Hystrix-style breakers | Bounded retries with backoff | Both reason about cascading-failure containment. Cite the retry config. |
+| Sharding | A sharded datastore | Tenant-scoped partitioning at the query layer | Both reason about scale boundaries. Cite the partition logic. |
+
+**The bridge is only valid if the repo actually implements the related pattern.** If no honest bridge exists, write `Transferable skill: none in this repo — prep this from first principles.` and move on. A clean "no" beats a stretched "yes" — interviewers respect the candidate who knows the difference between "I've used this" and "I understand this conceptually."
+
+### What NOT to do
+
+- **Do not** rewrite the concept block to be repo-specific. The concept block is the candidate's standalone answer to the question and must be correct without any repo context.
+- **Do not** claim the concept is "Used" when only a tangentially-related file exists. That's the over-fitting failure mode — say "Not used" and offer a transferable bridge instead.
+- **Do not** invent a transferable bridge. If the related pattern isn't really in the repo, "none in this repo" is the right answer.
